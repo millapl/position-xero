@@ -51,17 +51,21 @@ backwards. Runway heights are in `style.css` and match the live page.
 
 ## SEO and indexing
 
-`.env` holds the canonical URL and the robots directive used in `index.html`:
+The `<meta name="robots" content="noindex, nofollow">` is written literally in `index.html`, and `vercel.json`
+sends `X-Robots-Tag: noindex, nofollow` on every route. Neither depends on an environment variable, so a deploy
+cannot lose them.
+
+The canonical URL and the `og:url` / structured data come from `VITE_SITE_URL` (and `VITE_SITE_ORIGIN`), set in
+`.env.production`, which is committed because it holds no secrets:
 
 ```
 VITE_SITE_URL=https://www.positionxero.com/experience
 VITE_SITE_ORIGIN=https://www.positionxero.com
-VITE_ROBOTS=noindex, nofollow
 ```
 
 This build is a copy of another company's live page, so it stays out of search results and its canonical
-points at the original. For a site of your own, set `VITE_ROBOTS="index, follow"`, point both URLs at it and
-remove the `X-Robots-Tag` header from `vercel.json`. With indexing on, Lighthouse SEO scores 100.
+points at the original. For a site of your own, replace the `robots` meta with `index, follow`, point both URLs at
+it and remove the `X-Robots-Tag` header from `vercel.json`. With indexing on, Lighthouse SEO scores 100.
 
 ## Deployment
 

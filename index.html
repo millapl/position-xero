@@ -8,8 +8,9 @@
       name="description"
       content="See what Position Xero can build: a scroll-driven 3D website with real client work, our web design and SEO services, and how we work."
     />
-    <!-- Indexing and canonical URL come from .env (VITE_ROBOTS, VITE_SITE_URL): see README -->
-    <meta name="robots" content="%VITE_ROBOTS%" />
+    <!-- Test build: written literally (not from .env) so no deploy can ship without it. Also set in vercel.json -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Canonical URL comes from VITE_SITE_URL (.env.production is committed): see README -->
     <link rel="canonical" href="%VITE_SITE_URL%" />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
