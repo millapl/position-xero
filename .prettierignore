@@ -1,0 +1,4 @@
+dist
+.backups
+package-lock.json
+public/**/*.svg

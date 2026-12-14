@@ -1,0 +1,4 @@
+# This build is a recreation of positionxero.com/experience and stays out of search results.
+# The pages also send "noindex" (meta robots and the X-Robots-Tag header in vercel.json).
+User-agent: *
+Disallow:
